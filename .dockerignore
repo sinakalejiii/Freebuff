@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-wp
+dist-ssr
+data
+.release
+release
+.run
+shots
+.git
+.env
+.env.local
+*.log
+npm-debug.log*

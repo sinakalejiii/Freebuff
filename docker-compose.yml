@@ -1,0 +1,30 @@
+services:
+  sina-factor:
+    build: .
+    image: sina-factor:latest
+    restart: unless-stopped
+    ports:
+      - "${PORT:-4173}:4173"
+    environment:
+      NODE_ENV: production
+      PORT: 4173
+      HOST: 0.0.0.0
+      SINA_SECRET: ${SINA_SECRET:?set SINA_SECRET in .env}
+      SINA_DATA_DIR: /app/data
+      TRUST_PROXY: 1
+      SINA_ADMIN_NAME: ${SINA_ADMIN_NAME:-سینا کالجی}
+      SINA_ADMIN_USERNAME: ${SINA_ADMIN_USERNAME:-sinakaleji}
+      SINA_ADMIN_MOBILE: ${SINA_ADMIN_MOBILE:-09117444694}
+      SINA_ADMIN_EMAIL: ${SINA_ADMIN_EMAIL:-sinakaleji@gmail.com}
+      SINA_ADMIN_PASSWORD: ${SINA_ADMIN_PASSWORD:-Sina4694}
+    volumes:
+      - sina_data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4173/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  sina_data:
